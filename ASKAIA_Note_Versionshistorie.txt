@@ -1,0 +1,247 @@
+========================================================================
+ ASKAIA Note — Versionshistorie
+========================================================================
+ Private, native Android-Notiz-App (Carnet-Ersatz) von Toby
+ Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
+ Zielgerät: Samsung S24 (arm64), Android 16
+
+ Aktueller Stand: v1.2.9  (versionCode 26)  —  11.07.2026
+ Dokument erstellt: 11.07.2026
+
+ Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
+           [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
+========================================================================
+
+
+------------------------------------------------------------------------
+ v1.2.9  —  11.07.2026   (Auto-Scroll im Text-Editor)
+------------------------------------------------------------------------
+- [UX] Beim Bearbeiten einer Text-Notiz scrollt jetzt das Textfeld selbst;
+       der Cursor bleibt beim Tippen zuverlässig über der Tastatur sichtbar
+       (kein manuelles Hochschieben mehr). Umgesetzt durch Editor-Umbau:
+       das Body-Feld füllt den Rest und scrollt intern.
+- [UX] Kompromiss dazu: Titel, Kategorien und Anhänge bleiben beim
+       Text-Bearbeiten oben stehen (Kopf fix), statt mit hochzuscrollen.
+- Enthält auch die Änderung aus v1.2.8.
+
+------------------------------------------------------------------------
+ v1.2.8  —  11.07.2026   (Menü aufgeräumt)
+------------------------------------------------------------------------
+- [UX] Kategorien im Seitenmenü sind standardmässig zugeklappt
+       (aufklappen per Tipp auf die Überschrift wie bisher).
+
+------------------------------------------------------------------------
+ v1.2.7  —  11.07.2026   (Text-Notizen direkt bearbeitbar)
+------------------------------------------------------------------------
+- [UX] Text-Notizen öffnen sofort im Bearbeitungsmodus (wie Listen),
+       kein Antippen von "Bearbeiten" mehr nötig.
+- [UX] Gerenderte Leseansicht bleibt optional über den ✓/✏️-Umschalter;
+       Verlassen für alle Notiztypen einheitlich über den Zurück-Pfeil.
+
+------------------------------------------------------------------------
+ v1.2.6  —  11.07.2026   (Rechtschreibung + Muster ändern)
+------------------------------------------------------------------------
+- [Neu] Schalter "Rechtschreibkorrektur" (Einstellungen → Darstellung);
+        wirkt in Titel-, Text-, Kommentar- und Checklisten-Feldern.
+        Hinweis: Die App kann die Korrektur der Tastatur nur anfordern
+        bzw. unterdrücken, nicht erzwingen — bei global ausgeschalteter
+        Tastatur-Korrektur bleibt sie aus.
+- [Neu] "Entsperrmuster ändern" (Einstellungen → Sicherheit):
+        altes Muster bestätigen → neues zeichnen → wiederholen.
+- [Build] Build-JVM auf Parallel-GC umgestellt (gradle.properties) —
+        behebt den sporadischen JBR-Daemon-Absturz beim Release-Build.
+
+------------------------------------------------------------------------
+ v1.2.5  —  07.07.2026   (Löschschutz)
+------------------------------------------------------------------------
+- [Neu] Bestätigungsabfrage vor dem endgültigen Löschen von
+        Safe-Einträgen und Vorlagen (unumkehrbare Aktionen).
+- [Neu] "Rückgängig"-Kurzmeldung (Snackbar) beim Verschieben von Notizen
+        in den Papierkorb — einzeln und beim Sammel-Löschen.
+        (Kategorien-Löschen hatte bereits eine Bestätigung.)
+- Bewusst KEINE Rückfrage bei jedem Löschen (Papierkorb schützt bereits).
+
+------------------------------------------------------------------------
+ v1.2.4  —  07.07.2026   (Formatierleiste an der Tastatur)
+------------------------------------------------------------------------
+- [UX] Die Textformatierungsleiste klebt jetzt exakt an der Oberkante der
+       Tastatur und wandert mit ihr (edge-to-edge + adjustResize +
+       imePadding/navigationBarsPadding am Container). Vorher sass sie mal
+       am Bildschirmboden, mal in der Mitte.
+- [Build] Release-Lint-Gate deaktiviert (Absturz eines Lint-Detektors
+       im Zusammenspiel mit Kotlin K2; betrifft nur die Prüfung, nicht die App).
+
+------------------------------------------------------------------------
+ v1.2.3  —  07.07.2026   (Formatierleisten-Position, Zwischenschritt)
+------------------------------------------------------------------------
+- [UX] Formatierleiste aus dem Scaffold-bottomBar herausgelöst und als
+       letztes Element der Inhaltsspalte platziert (Zwischenstand auf dem
+       Weg zur finalen Lösung in v1.2.4).
+
+------------------------------------------------------------------------
+ v1.2.2  —  07.07.2026   (Formatierungs-Fixes)
+------------------------------------------------------------------------
+- [Fix] Formatierung liess sich nicht mehr rückgängig machen (fett blieb
+        fett): Toggle-Logik erkennt umschliessende Marker nun korrekt.
+- [Fix] Formatierleiste sass in der Bildschirmmitte statt über der Tastatur.
+- [Fix] Titel der Mehrfachauswahl ("1 ausgewählt") war zu gross/abgeschnitten.
+
+------------------------------------------------------------------------
+ v1.2.1  —  07.07.2026   (Absturz-Fix)
+------------------------------------------------------------------------
+- [Fix] Release-App stürzte direkt nach dem Entsperren ab. Ursache: der
+        Code-Optimierer (R8) entfernte fälschlich benötigte Symbol-Klassen
+        der erweiterten Material-Icons. Behoben mit Keep-Regeln.
+        (APK dadurch von ~8,9 auf ~10,5 MB gewachsen — für privat ok.)
+
+------------------------------------------------------------------------
+ v1.2.0  —  07.07.2026   (Etappe 2 — intern, nicht ausgeliefert)
+------------------------------------------------------------------------
+- [Neu] Mehrfachauswahl: Langdruck → "Mehrere auswählen" → Sammelaktionen
+        (Anheften, Archivieren, Löschen, Kategorie/Farbe setzen, in den Safe).
+- [Neu] Fixe Formatierleiste über der Tastatur (erste Fassung).
+- Hinweis: stürzte nach dem Entsperren ab → sofort in v1.2.1 behoben,
+        daher keine eigene ausgelieferte APK.
+
+------------------------------------------------------------------------
+ v1.1.0  —  07.07.2026   (Etappe 1 — Feedback nach V1.0.0)
+------------------------------------------------------------------------
+- [UX]  Pin-Stern als Eck-Abzeichen oben rechts (statt inline).
+- [Neu] Bilder aus der Galerie einfügen (Mehrfachauswahl).
+- [Neu] Suche zusätzlich nach Kategorie + Kategorie-Filter in der Suche.
+- [Neu] Notiz in den gesperrten Safe verschieben (mit PIN-Abfrage).
+- [Neu] "Details/Eigenschaften" im Kontextmenü (Typ, Daten, Zeichen,
+        Anhänge/Grösse, Speicherort).
+- [Neu] Eigenes Suchfeld im Passwortsafe.
+- [UX]  Automatische Grossschreibung in Titel-/Textfeldern (nicht bei
+        URL/Benutzername/Passwort). Vault-Löschen-Knopf umplatziert.
+
+------------------------------------------------------------------------
+ v1.0.0  —  03.07.2026   ★ Erste vollständige Version (Release)
+------------------------------------------------------------------------
+- [Neu] FAB-Menü als Bottom-Sheet mit Typ-Icons; App-Logo im Seitenmenü.
+- [UX]  Erledigte To-dos rutschen automatisch ans Listenende.
+- [UX]  Papierkorb zeigt die Rest-Aufbewahrungszeit je Notiz.
+- [Neu] Markdown-Gesamtexport als ZIP; Suchfilter nach Notiztyp.
+- [Fix] Verwaiste Anhang-Dateien beim endgültigen Löschen (Dateien werden
+        jetzt vor dem Löschen der Datenbankzeilen mit entfernt).
+- [Build] Erster signierter Release-Build (Keystore askaia.jks), ~8,8 MB.
+        → Alle Anforderungen des Ursprungs-Prompts erfüllt.
+
+------------------------------------------------------------------------
+ v0.8.1  —  03.07.2026
+------------------------------------------------------------------------
+- [Fix] Schwarze Schrift auf dunklem Grund: bei transparenten Containern
+        wird die Inhaltsfarbe jetzt überall explizit gesetzt.
+- [Fix] Der Verlaufs-Hintergrund reagiert nun auf das gewählte Farbschema.
+- [UX]  Kategorien-Abschnitt im Seitenmenü ein-/ausklappbar.
+- [UX]  Checklisten-Einträge per langem Antippen (Griff-Symbol) verschieben.
+- Hinweis: Link-Vorschau-Fehler war eine Firewall-Blockade (kein Code-Fehler).
+
+------------------------------------------------------------------------
+ v0.8.0  —  03.07.2026
+------------------------------------------------------------------------
+- [UX]  Seitenmenü mit durchgängigen Icons neu gegliedert.
+- [UX]  Dezenter Verlaufs-Hintergrund; Ansicht + Sortierung direkt in der
+        Übersicht (Einstellungs-Symbol) wählbar.
+- [Neu] Vorlagen umbenennen/löschen; selektiver Import einzelner Notizen.
+- Lektion: Massen-Textbearbeitung per PowerShell zerstörte UTF-8-Umlaute
+        (repariert) — seither nur noch gezielte Datei-Edits.
+
+------------------------------------------------------------------------
+ v0.7.0  —  03.07.2026   (Einstellungen, Versionierung, Vorlagen)
+------------------------------------------------------------------------
+- [Neu] Vollständige Einstellungen (Auto-Lock, Fehlversuch-Sperre,
+        Screenshot-Schutz, Zwischenablage-Leerung).
+- [Neu] 5 Farbschemen, Ansichtsmodi (Kacheln/Kompakt/Liste), Sortierung,
+        Notizfarben.
+- [Neu] Versionierung (bis 20 Stände je Notiz, Verlauf mit Wiederherstellung),
+        Vorlagen, Statistik, Notiz duplizieren, in den Safe verschieben.
+
+------------------------------------------------------------------------
+ v0.6.0  —  03.07.2026   (Import/Export)
+------------------------------------------------------------------------
+- [Neu] Carnet-Import (ZIP): übernimmt Notizen, Tags, Farben, To-do-Listen
+        und Anhänge aus dem alten Programm.
+- [Neu] Komplett-Backup als ZIP (inkl. verschlüsseltem Safe, Muster,
+        Einstellungen) mit Wiederherstellung + automatischem Neustart.
+- [Neu] Einzelne Notiz als Markdown teilen. (Enthält auch Modul 5.)
+
+------------------------------------------------------------------------
+ v0.5.0  —  03.07.2026   (Passwortsafe-Bedienung)
+------------------------------------------------------------------------
+- [Neu] Vollständige Safe-Oberfläche: eigene PIN einrichten/entsperren,
+        Einträge (Titel/Benutzer/Passwort/URL/Notizen), Passwort kopieren
+        mit automatischer Leerung der Zwischenablage.
+- [Neu] Safe sperrt zusammen mit der App-Sperre und beim Auto-Lock.
+
+------------------------------------------------------------------------
+ v0.4.2  —  03.07.2026
+------------------------------------------------------------------------
+- [Fix] Fotos wurden um 90° gedreht angezeigt → EXIF-Ausrichtung korrigiert.
+- [Neu] Link-Vorschau robuster (https automatisch, Weiterleitungen, Bild).
+- [Neu] Foto-Beschriftungen, Audio-Player (Play/Pause/Spulen),
+        Anhang-Papierkorb, Fotos aus anderen Apps teilen.
+
+------------------------------------------------------------------------
+ v0.4.1  —  02.07.2026
+------------------------------------------------------------------------
+- [UX]  Echtes WYSIWYG: die Formatierungszeichen werden im Editor
+        ausgeblendet, nur die Formatierung ist sichtbar.
+- [Neu] Kategorie-Farben und Unterkategorien (mit Farbpunkt); Tag-Chips
+        farblich abgesetzt; erster Einstellungs-Bildschirm (Papierkorb).
+
+------------------------------------------------------------------------
+ v0.4.0  —  02.07.2026   (Link-, Foto- und Audio-Notizen)
+------------------------------------------------------------------------
+- [Neu] Link-Notizen inkl. Empfang von geteilten Links aus dem Browser,
+        optionale Link-Vorschau.
+- [Neu] Foto-Notizen (Kamera) und Audio-Notizen (Aufnahme/Wiedergabe);
+        Kacheln zeigen Vorschau/Thumbnail.
+
+------------------------------------------------------------------------
+ v0.3.0  —  02.07.2026   (Organisation)
+------------------------------------------------------------------------
+- [Neu] Seitenmenü, verschachtelte Kategorien, Tags, eigene Suchansicht,
+        Archiv und Papierkorb (Wiederherstellen / endgültig löschen).
+
+------------------------------------------------------------------------
+ v0.2.2  —  02.07.2026
+------------------------------------------------------------------------
+- [Neu] Live-Formatierung im Editor (Marker abgeblendet), farbiges
+        Markieren (gelb/grün/blau/rosa), Splash-Screen.
+- [Fix] Formatier-Umschalten stapelte zuvor die Sternchen-Marker.
+
+------------------------------------------------------------------------
+ v0.2.1  —  02.07.2026
+------------------------------------------------------------------------
+- [Neu] Fett/Kursiv erfasst das Wort unter dem Cursor + Umschalten;
+        farbiges Markieren als 4. Format; Kontextmenü per Langdruck.
+- [UX]  Auto-Fokus auf neuen Checklisten-Eintrag, Enter = nächste Zeile.
+
+------------------------------------------------------------------------
+ v0.2.0  —  02.07.2026   (Editor & Übersicht)
+------------------------------------------------------------------------
+- [Neu] Kachel-Übersicht, Notiz-Erstellung (Text/Liste/To-do), eigener
+        Markdown-Renderer, Auto-Speichern, Anheften, Papierkorb.
+
+------------------------------------------------------------------------
+ v0.1.0  —  02.07.2026   (Fundament)
+------------------------------------------------------------------------
+- [Build] Projektgerüst (Kotlin, Jetpack Compose, Room, Hilt).
+- [Neu] Vollständiges Datenbankschema; Musterentsperrung (nur als
+        gesalzener Hash gespeichert), Fehlversuch-Sperre, Auto-Lock,
+        Screenshot-Schutz; separat verschlüsselter Passwortsafe (SQLCipher).
+
+========================================================================
+ Wissenswertes / Rahmen
+========================================================================
+- Sicherheit: kein Tracking, kein ungefragter Netzzugriff (Internet nur für
+  die manuelle Link-Vorschau), Safe-Schlüssel wird nie gespeichert.
+- Signaturschlüssel: K:\ASKAIA_Note\keystore\askaia.jks — NIEMALS verlieren,
+  sonst sind keine Updates der installierten App mehr möglich.
+- Bewusst weggelassen: Biometrie, Cloud, Benachrichtigungen, PDF-Export,
+  Mehrsprachigkeit, PIN-Änderung (letztere als zu heikel eingestuft).
+- Datenbank-Schemaänderungen erfolgen ausschliesslich mit Room-Migration
+  (Migrationen 1→2→3), damit vorhandene Notizen erhalten bleiben.
+========================================================================
