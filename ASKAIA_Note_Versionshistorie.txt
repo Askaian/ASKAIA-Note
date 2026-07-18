@@ -5,13 +5,24 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.2.9  (versionCode 26)  —  11.07.2026
- Dokument erstellt: 11.07.2026
+ Aktueller Stand: v1.2.10  (versionCode 27)  —  18.07.2026
+ Dokument erstellt: 11.07.2026, laufend nachgeführt
 
  Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.2.10  —  18.07.2026   (Automatische Update-Suche)
+------------------------------------------------------------------------
+- [Neu] Die App prüft beim Start (höchstens 1× pro Tag), ob auf GitHub
+        eine neuere Version verfügbar ist, und bietet den Download an
+        (öffnet den bekannten Download-Link im Browser).
+        Abschaltbar unter Einstellungen → Updates.
+- [Neu] Manueller Knopf "Jetzt nach Update suchen" in den Einstellungen.
+- [UX]  Einmaliger Transparenz-Hinweis beim ersten Start: Es wird nur
+        github.com kontaktiert, keine persönlichen Daten übertragen.
 
 ------------------------------------------------------------------------
  v1.2.9  —  11.07.2026   (Auto-Scroll im Text-Editor)
