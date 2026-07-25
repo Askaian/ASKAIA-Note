@@ -5,13 +5,180 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.2.10  (versionCode 27)  —  18.07.2026
+ Aktueller Stand: v1.5.0  (versionCode 31)  —  25.07.2026
+ Datenbank-Schema: Version 4
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
  Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.5.0  —  25.07.2026   (Automatik, PIN-Entsperrung, Blank-Screen)
+------------------------------------------------------------------------
+ Etappe 3 von 3 zur Spotify-Notiz plus vier Nutzerwuensche.
+ KEINE Schema-Aenderung (Datenbank bleibt Version 4).
+
+- [Neu] Spotify: Cover und Name werden jetzt AUTOMATISCH geholt, sobald
+        ein Spotify-Link eingetragen ist (nach kurzer Tipp-Pause, nur
+        wenn noch kein Bild da ist, je Adresse nur einmal). Einmaliger
+        Hinweis beim ersten Mal; abschaltbar unter Einstellungen ->
+        Spotify. Kontaktiert ausschliesslich open.spotify.com.
+- [Neu] Spotify: "Links", "Personen" und "Zusammenfassung" sind jetzt
+        ein- und ausklappbar, standardmaessig zugeklappt. Im Kopf steht
+        in Klammern, wie viel darin steckt - so bleibt die Uebersicht,
+        ohne dass man aufklappen muss.
+- [Neu] Entsperrung wahlweise per PIN. Einstellungen -> Sicherheit ->
+        "PIN fuer die Entsperrung festlegen" (erst Muster bestaetigen,
+        dann PIN zweimal eingeben). Danach startet die App mit der
+        PIN-Eingabe.
+        WICHTIG: Das Muster bleibt IMMER gueltig und ist auf dem
+        Entsperrbildschirm ueber "Stattdessen Muster zeichnen"
+        erreichbar - so kann man sich nicht aussperren. Die PIN laesst
+        sich jederzeit wieder entfernen. Muster und PIN teilen sich den
+        Fehlversuch-Zaehler, damit die Wartezeit nicht umgehbar ist.
+- [Fix] Passwortsafe: Das Eingabefenster ist jetzt in der Hoehe begrenzt
+        und scrollbar - bei offener Tastatur war vorher besonders das
+        Notizfeld nicht mehr erreichbar.
+- [Fix] Blank-Screen beim Antippen des Menue-Symbols, zweiter Versuch.
+        Befund aus Etappe 2: Der Fehlerspeicher bleibt LEER, es ist also
+        gar kein Absturz - die App laeuft weiter und die Oberflaeche
+        zeichnet nur nichts mehr. Der Ladezustand der App malte genau
+        dieses Bild (leeres Feld auf dem Verlaufshintergrund).
+        Daher jetzt:
+          * Der Ladezustand ist sichtbar (Logo + Ladeanzeige) und bietet
+            nach 5 Sekunden "App neu starten" an - kein Abwuergen ueber
+            die Systemeinstellungen mehr noetig.
+          * Die Pruefung des gespeicherten Musters hat eine Zeitgrenze
+            (3 s). Bleibt der Einstellungs-Speicher haengen, geht es zur
+            Entsperrmaske statt in ein leeres Bild.
+          * NEU "Verlauf anzeigen" unter Fehlersuche: protokolliert
+            lokal wichtige Ereignisse (Menue geoeffnet, Zustandswechsel).
+            Da es keinen Absturz gibt, ist das die einzige Spur - beim
+            naechsten Auftreten bitte diesen Verlauf schicken.
+        Ob die Ursache damit getroffen ist, ist noch offen. Sicher ist:
+        Es ist nicht mehr ausweglos, und wir bekommen Beweise.
+
+------------------------------------------------------------------------
+ v1.4.0  —  25.07.2026   (NEU: Notizart "Spotify" fuer Hoerspiele)
+------------------------------------------------------------------------
+ Etappe 2 von 3. ERSTE Schema-Aenderung seit Einfuehrung der Backups:
+ Datenbank v3 -> v4. Vor dem Update ein Backup ziehen!
+ ACHTUNG: Nach der ersten Spotify-Notiz ist ein Rueckschritt auf eine
+ aeltere Version nicht mehr moeglich (die alte App kennt die Notizart
+ nicht und startet nicht mehr). Ebenso laesst sich ein NEUES Backup
+ nicht in eine alte Version zurueckspielen. Altbackups bleiben nutzbar.
+
+- [Neu] Notizart "Spotify" (Kopfhoerer-Symbol) fuer Hoerspiele und
+        Playlists. Aufbau von oben nach unten:
+          * quadratisches Titelbild (antippen = Menue)
+          * Titel
+          * Links - MEHRERE moeglich, jeder mit eigener Bezeichnung
+            (z.B. "Folge 1") und eigenem Oeffnen-Knopf
+          * "Personen" - Liste, eine Zeile pro Person
+          * "Zusammenfassung" - freies Textfeld
+- [Neu] Titelbild entweder "von Spotify laden" (holt Cover UND Namen;
+        ein leerer Titel wird automatisch gefuellt, ein selbst getippter
+        bleibt unangetastet) oder "aus Galerie waehlen". Das Bild wird
+        lokal gespeichert und ist damit auch offline sichtbar.
+- [Neu] Spotify-Notizen landen automatisch in der Kategorie "Spotify"
+        (wird beim ersten Mal angelegt). Ueber das Seitenmenue gefiltert
+        sieht man dann nur die Hoerspiele.
+- [Neu] Kacheln der Spotify-Notizen: quadratisches Cover, darunter der
+        Titel auf fest zwei Zeilen - alle Kacheln damit exakt gleich
+        hoch, was ein ruhiges Raster ergibt.
+- [UX]  Personen und Bezeichnungen werden von der Volltextsuche
+        gefunden; die Suchvorschau zeigt bei Spotify die Personen.
+- [UX]  Teilen und Markdown-Export kennen die neue Notizart (Links mit
+        Bezeichnung, Abschnitte Personen und Zusammenfassung).
+- [Fix] Statistik: Personen einer Spotify-Notiz wurden als "offene
+        To-dos" gezaehlt - jetzt zaehlen nur echte To-do-Notizen.
+- [Fix] Wiederherstellung EINZELNER Notizen aus einem Backup haerter
+        gemacht: Ein Backup aus der Zeit vor v4 haette sonst still
+        fehlschlagen koennen ("0 wiederhergestellt", ohne Meldung).
+        Ausserdem werden nun alle Links einer Notiz wiederhergestellt,
+        nicht nur der erste.
+- [Fix] Beim Duplizieren und Wiederherstellen erhalten Bilder eindeutige
+        Dateinamen - mehrere Links haetten sich sonst gegenseitig
+        ueberschrieben.
+- [Fix] Eine Notiz mit unbekannter Notizart bringt die Liste nicht mehr
+        zum Absturz (Vorsorge fuer kuenftige Versionen).
+- [UX]  Das "Neue Notiz"-Blatt ist scrollbar (sechs Notizarten).
+- [UX]  Pin-Stern und Auswahl-Kreis auf den Kacheln haben einen
+        halbdurchsichtigen Traeger und bleiben so auf Bildern lesbar.
+
+------------------------------------------------------------------------
+ v1.3.1  —  25.07.2026   (Link-Vorschau reparieren, Spotify-Cover)
+------------------------------------------------------------------------
+ Etappe 1 von 3 auf dem Weg zum neuen Notiztyp "Spotify".
+ Bewusst OHNE Datenbank-Aenderung, damit der Abruf einzeln pruefbar ist.
+
+- [Fix] Die Link-Vorschau schlug mit "unknown protocol: intent" fehl.
+        Ursache: Leitet eine Seite auf eine App weiter (intent://...),
+        wurde diese Adresse ungepruest als Web-Adresse behandelt. Jetzt
+        wird die Web-Fassung daraus abgeleitet; ist keine ableitbar,
+        erscheint ein verstaendlicher Hinweis statt Technik-Kauderwelsch.
+- [Neu] Spotify-Links liefern jetzt Titel UND Coverbild. Noetig, weil die
+        Spotify-Seiten selbst keine Vorschau-Angaben ausliefern (nachge-
+        pruest: Titel waere bloss "Spotify - Web Player", Bild gar keins).
+        Genutzt wird Spotifys offene oEmbed-Schnittstelle - ohne Anmeldung,
+        ohne Schluessel, nur open.spotify.com wird kontaktiert.
+        Auch "spotify:playlist:..."-Adressen werden erkannt.
+- [Fix] Alle Fehlermeldungen des Abrufs jetzt auf Deutsch und verstaendlich
+        (Zeitueberschreitung, Adresse nicht gefunden, Zugriff verweigert,
+        Serverfehler) statt roher englischer Technik-Texte.
+- [Fix] Nach einem erneuten Abruf blieb das ALTE Vorschaubild sichtbar
+        (fester Dateiname). Jeder Abruf legt jetzt eine eigene Datei an
+        und raeumt die alte weg.
+- [Fix] Ein unbrauchbares Vorschaubild verwarf bisher auch den bereits
+        gelesenen Titel - beides ist jetzt getrennt abgesichert.
+- [Fix] Abgeschnittene Bilder (ueber 5 MB) galten als Erfolg und waren
+        anschliessend unbrauchbar; jetzt wird abgebrochen.
+- [Fix] "Oeffnen" tat bei Adressen ohne "https://" (z.B. "askaia.ch")
+        stumm nichts. Das Schema wird jetzt ergaenzt; findet sich kein
+        passendes Programm, erscheint ein Hinweis.
+- [UX]  Seitentitel werden im richtigen Zeichensatz gelesen (Umlaute).
+- [UX]  Vorschau-Angaben werden auch als name="og:..." und twitter:...
+        erkannt, nicht nur als property="og:...".
+
+------------------------------------------------------------------------
+ v1.3.0  —  23.07.2026   (Dunkles Theme, Safe-Sicherheit, Flow-Angleichung)
+------------------------------------------------------------------------
+- [Neu] Erscheinungsbild wählbar: Dunkel (neuer Standard beim App-Start),
+        Hell oder Systemeinstellung. Einstellungen → Darstellung.
+        Das Farbschema (Material You / ASKAIA / Grün / Blau / Violett)
+        bleibt unabhängig davon wählbar.
+- [Neu] Passwortsafe: Die eingetragene URL lässt sich direkt aus dem
+        Eintrag öffnen (Symbol im URL-Feld) — wie bei der Link-Notiz.
+        Fehlt "https://", wird es automatisch ergänzt.
+- [Fix] Sicherheit: Der Safe sperrt sich jetzt sofort, sobald man den
+        Safe-Bildschirm verlässt ODER die App in den Hintergrund geht —
+        vorher blieb er bis zur Auto-Sperre (Standard 5 Min) offen.
+        Ein offener Eintrag mit sichtbarem Passwort wird dabei
+        automatisch geschlossen.
+- [UX]  Safe-PIN: Die Bestätigungstaste der Tastatur öffnet den Safe
+        direkt; der separate "OK"-Knopf ist nicht mehr nötig (bleibt
+        aber bestehen). Gilt auch für die PIN-Abfrage beim Verschieben
+        einer Notiz in den Safe.
+- [UX]  "Neuer Eintrag" in Listen- und To-do-Notizen ist jetzt ein
+        schwebender Knopf mit Plus-Symbol im Stil von ASKAIA Flow
+        (ersetzt den kleinen Textknopf unter der letzten Zeile).
+- [UX]  Seitenleisten-Hinweis: Schmaler Griff am linken Bildschirmrand
+        macht auf das Seitenmenü aufmerksam (wie in ASKAIA Flow, hier
+        4 dp breit statt 5 dp, da links weniger Platz ist). Rein
+        optisch — nicht antippbar, damit Wisch-Gesten unberührt bleiben.
+- [Fix] Absturz beim Antippen des Hamburger-Menüs (Bild leer, nur noch
+        Hintergrund sichtbar, App musste manuell gestoppt werden):
+        Das Auf-/Zuziehen der Seitenleiste ist jetzt gegen Abbrüche
+        abgesichert, und die Einrückung tief verschachtelter Kategorien
+        wird gedeckelt (rechnerisch konnte sonst die Breite negativ
+        werden). Ob damit die tatsächliche Ursache getroffen ist, zeigt
+        erst der Alltag — deshalb zusätzlich:
+- [Neu] Fehlerspeicher: Stürzt die App ab, wird der technische Fehler
+        LOKAL auf dem Gerät gespeichert (nichts wird gesendet, keine
+        Notizinhalte enthalten). Einstellungen → Fehlersuche →
+        "Letzten Fehler anzeigen" (mit Teilen und Löschen).
 
 ------------------------------------------------------------------------
  v1.2.10  —  18.07.2026   (Automatische Update-Suche)
