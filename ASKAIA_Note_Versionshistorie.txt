@@ -5,14 +5,58 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.5.0  (versionCode 31)  —  25.07.2026
- Datenbank-Schema: Version 4
+ Aktueller Stand: v1.6.0  (versionCode 32)  —  04.08.2026
+ Datenbank-Schema: Version 4 (Safe-Datenbank: Version 2)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
  Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.6.0  —  04.08.2026   (BLANK-SCREEN GEFUNDEN, Safe-Bild, Filter)
+------------------------------------------------------------------------
+ Safe-Datenbank v1 -> v2 (Bildspalte). Haupt-Datenbank unveraendert (v4).
+
+- [Fix] ★ BLANK-SCREEN BEIM MENUE-SYMBOL: URSACHE GEFUNDEN.
+        Es war nie ein Absturz - deshalb blieb der Fehlerspeicher leer.
+        Die Schublade blieb HALB OFFEN stehen: sichtbar war nur noch ihr
+        Verdunklungsschleier, und der schluckt jede Beruehrung.
+        Ausloeser: "Schublade schliessen" und "wegnavigieren" liefen als
+        ZWEI getrennte Ablaeufe. Der Schliess-Ablauf lebt im Bildschirm
+        der Notizuebersicht - die Navigation entfernte diesen Bildschirm
+        im selben Augenblick, der Ablauf wurde abgebrochen und das
+        Schliessen kam nie an. Das umgebende runCatching verschluckte
+        den Abbruch, weshalb auch die Spur nichts zeigte.
+        Behoben: Schliessen und Navigieren laufen jetzt NACHEINANDER in
+        einem einzigen Ablauf (betrifft Safe, Einstellungen, Statistik).
+        Zusaetzlich ein Waechter beim Oeffnen (zweimal schnell antippen
+        liess vorher zwei Animationen gleichzeitig laufen), und die Spur
+        protokolliert nun Zustandswechsel statt nur das Antippen.
+        Dieselbe Ursache war zuvor in ASKAIA Help diagnostiziert und
+        dort am Emulator bestaetigt worden.
+- [Fix] Bei aktiver PIN-Entsperrung stand auf dem Sperrbildschirm noch
+        "Muster zeichnen zum Entsperren". Jetzt passt die Beschriftung
+        zum gezeigten Eingabefeld.
+- [Neu] Kategorien lassen sich aus der Gesamtuebersicht ausblenden:
+        Schieberegler-Symbol oben -> "In der Uebersicht ausblenden".
+        Praktisch fuer die vielen Hoerspiele. Ueber das Seitenmenue
+        bleibt die Kategorie vollstaendig erreichbar, Suche und
+        Papierkorb sind ebenfalls unberuehrt. Wird dauerhaft gemerkt.
+- [Neu] Passwortsafe: Eintraege koennen ein BILD tragen.
+        WICHTIG: Das Bild liegt VERSCHLUESSELT in der Safe-Datenbank,
+        nicht als Datei neben der App - ohne PIN ist es damit unlesbar,
+        auch wenn jemand den Handyspeicher ausliest. Ein gewoehnlicher
+        Anhang haette genau den Schutz ausgehebelt, fuer den der Safe
+        da ist. Das Bild wird beim Hinzufuegen automatisch verkleinert
+        (max. 1024 Pixel), damit die Safe-Datenbank handlich bleibt.
+- [UX]  Laufende Audioaufnahme ist jetzt klar erkennbar: rot abgesetztes
+        Feld mit blinkendem Punkt, mitlaufender Zeit und deutlichem
+        Stopp-Knopf. Vorher war nur ein unscheinbarer Knopf zu sehen.
+- [Info] Videos als Anhang wurden bewusst WEGGELASSEN: Eine Minute
+        Handyvideo sind 60-100 MB, und das Komplett-Backup ist ein
+        einziges ZIP mit allen Anhaengen. Jederzeit nachruestbar.
 
 ------------------------------------------------------------------------
  v1.5.0  —  25.07.2026   (Automatik, PIN-Entsperrung, Blank-Screen)
