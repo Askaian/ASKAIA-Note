@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.6.1  (versionCode 33)  —  04.08.2026
+ Aktueller Stand: v1.6.2  (versionCode 34)  —  04.08.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,30 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.6.2  —  04.08.2026   (Fotografieren im Safe moeglich)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+- [Fix] Im Passwortsafe liess sich kein Foto AUFNEHMEN: Sobald man die
+        Kamera bestaetigte, war der Safe gesperrt und der halbfertige
+        Eintrag verloren.
+        Ursache war eine Nebenwirkung der Sicherheitsverschaerfung aus
+        V1.3.0 ("Safe sofort sperren, sobald die App verlassen wird").
+        Zum Fotografieren uebergibt Android an die Kamera-App - die
+        Notiz-App geht dabei zwangslaeufig in den Hintergrund, und die
+        Regel schlug mitten in der eigenen Handlung zu. Die Galerie war
+        nicht betroffen, weil ihr Auswahlfenster die App je nach Geraet
+        gar nicht verlaesst.
+        Behoben mit einer eng begrenzten Ausnahme: Startet man aus dem
+        Safe heraus Kamera oder Galerie, bleibt der Safe fuer genau
+        diesen einen Ausflug offen. Die Ausnahme wird bei der Rueckkehr
+        IN JEDEM FALL zurueckgesetzt - auch wenn die Kamera abbricht
+        oder nichts liefert.
+        Die zeitbasierte Auto-Sperre gilt unveraendert weiter: Wer lange
+        in der Kamera bleibt, findet den Safe trotzdem gesperrt vor.
+        Bei der Einstellung "sofort sperren" bleibt es ebenfalls dabei.
 
 ------------------------------------------------------------------------
  v1.6.1  —  04.08.2026   (Safe-Bilder ueberarbeitet)
