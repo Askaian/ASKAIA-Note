@@ -5,14 +5,39 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.6.0  (versionCode 32)  —  04.08.2026
- Datenbank-Schema: Version 4 (Safe-Datenbank: Version 2)
+ Aktueller Stand: v1.6.1  (versionCode 33)  —  04.08.2026
+ Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
  Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.6.1  —  04.08.2026   (Safe-Bilder ueberarbeitet)
+------------------------------------------------------------------------
+ Safe-Datenbank v2 -> v3 (eigene Tabelle fuer Bilder).
+ Vorhandene Bilder werden automatisch uebernommen.
+
+ Nach Tobys Test von v1.6.0 - alle fuenf Punkte umgesetzt:
+
+- [Fix] Bilder lassen sich jetzt schon BEIM ERSTELLEN eines Eintrags
+        hinzufuegen. Vorher ging das erst, nachdem der Eintrag gespeichert
+        und erneut geoeffnet wurde. Grund war, dass ein neuer Eintrag noch
+        keine ID hat, an der ein Bild haengen koennte; die Bilder werden
+        nun im Dialog gehalten und erst beim Speichern geschrieben. Bricht
+        man ab, wird nichts geschrieben.
+- [Neu] MEHRERE Bilder pro Eintrag moeglich (z.B. Vorder- und Rueckseite
+        einer Karte). Anzeige als Kachelreihe.
+- [Neu] Zweiter Weg: FOTO AUFNEHMEN, nicht nur "aus Galerie waehlen".
+        Beides jetzt unter "Bild hinzufuegen".
+        Die Aufnahme liegt dabei nur ganz kurz als Datei im Zwischen-
+        speicher und wird sofort nach dem Einlesen geloescht - dauerhaft
+        existiert sie ausschliesslich verschluesselt im Safe.
+- [Neu] Bild antippen zeigt es in voller Groesse.
+- [UX]  "Bild ersetzen" entfernt - es genuegen Hinzufuegen und Loeschen.
+        Loeschen erfolgt jetzt direkt am jeweiligen Bild.
 
 ------------------------------------------------------------------------
  v1.6.0  —  04.08.2026   (BLANK-SCREEN GEFUNDEN, Safe-Bild, Filter)
