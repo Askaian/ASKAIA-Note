@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.7.0  (versionCode 35)  —  04.08.2026
+ Aktueller Stand: v1.7.1  (versionCode 36)  —  17.08.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,50 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.7.1  —  17.08.2026   (Querformat-Ursache gefunden, echtes Vollbild)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+- [Fix] ★ QUERFORMAT-FOTOS IM SAFE: URSACHE GEFUNDEN.
+        Meine Erklaerung in v1.7.0 (Bildgroesse) war FALSCH - deshalb
+        half die Korrektur dort nichts.
+        Die echte Ursache: MainActivity hat kein "configChanges". Dreht
+        man das Geraet - und genau das tut man fuer eine Querformat-
+        Aufnahme -, baut Android den Bildschirm KOMPLETT NEU auf. Der
+        offene Safe-Dialog, die bereits hinzugefuegten Bilder und die
+        Notiz, in welche Datei die Kamera schreibt, lagen alle in der
+        Oberflaeche und waren damit verloren. Das Foto landete in der
+        Zwischendatei und wurde dann verworfen. Hochformat braucht kein
+        Drehen - darum ging es dort.
+        Behoben: Der gesamte Zustand des Eintrags-Dialogs (Felder,
+        Bilder, Kamera-Ziel) liegt jetzt im ViewModel, das ein Drehen
+        uebersteht. Nebeneffekt: Auch Eingaben in Titel, Benutzername,
+        Passwort und Notizen gehen beim Drehen nicht mehr verloren.
+- [Fix] ECHTE Vollbildansicht fuer Bilder. Vorher teilte sich das Bild
+        einen schmalen Dialog mit Beschriftungsfeld und drei Knoepfen.
+        Jetzt: schwarzer Grund, Bild ueber den ganzen Schirm. Die
+        Bedienung sitzt in einer dezenten Kopfzeile - links zurueck,
+        rechts ein Menue mit "Beschriftung bearbeiten" und "Loeschen".
+        Ein Tipp auf das Bild blendet die Kopfzeile aus, dann ist
+        wirklich nur noch das Bild zu sehen. Gilt fuer Notiz-Fotos und
+        Safe-Bilder.
+- [Fix] Die Syntaxzeichen (**, ==, _) sind beim Bearbeiten wieder
+        UNSICHTBAR - aber nur dort, wo Cursor oder Auswahl gerade NICHT
+        stehen. Tippt man in ein formatiertes Wort, erscheinen sie zum
+        Bearbeiten und verschwinden wieder, sobald man weitergeht.
+        Damit ist beides erreicht, was sich vorher ausschloss: saubere
+        Darstellung UND ein Cursor, der nicht springt (er steht nie an
+        einer versteckten Stelle). Vorab an allen Cursor-Positionen
+        durchgerechnet.
+- [UX]  Mehr Platz zum Schreiben in der Notiz:
+          * Titelfeld deutlich flacher (kein Material-Textfeld mehr mit
+            56 dp Mindesthoehe, sondern ein schlankes Eingabefeld)
+          * Kategorie- und Tag-Chips enger gesetzt
+          * Trennlinie und Ueberschrift "Anhaenge" entfallen - die
+            Knoepfe erklaeren sich selbst
+          * Foto-Vorschaubilder von 108 auf 84 dp
 
 ------------------------------------------------------------------------
  v1.7.0  —  04.08.2026   (Formatierung an der Wurzel behoben, Bilder)
