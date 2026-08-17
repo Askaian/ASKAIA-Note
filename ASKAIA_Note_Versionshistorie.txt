@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.7.2  (versionCode 37)  —  17.08.2026
+ Aktueller Stand: v1.8.0  (versionCode 38)  —  17.08.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,43 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.8.0  —  17.08.2026   (Querformat im richtigen Code-Pfad, Vereinfachung)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+ Formatierung von Toby als funktionierend bestaetigt und bleibt drin.
+
+- [Fix] ★ QUERFORMAT-FOTOS, vierter Anlauf - diesmal an der richtigen
+        Stelle. Entscheidender Hinweis von Toby: "Ich habe es bei
+        TEXTNOTIZEN getestet." Alle bisherigen Korrekturen lagen im
+        PASSWORTSAFE. Das Aufnehmen in normalen Notizen ist ein voellig
+        anderer Code-Pfad - und hatte exakt denselben Fehler: Der
+        Dateiname der Aufnahme lag in der Oberflaeche, und die geht beim
+        Drehen des Geraets verloren. Deshalb stand im Verlauf auch nichts
+        von einer Aufnahme: Die Protokollierung gab es nur im Safe.
+        Jetzt liegt der Dateiname im ViewModel (uebersteht das Drehen),
+        es wird der DATEI statt der Rueckmeldung vertraut, beim
+        Wiederaufbau wird nachgesehen, und jeder Schritt wird
+        protokolliert - wie im Safe.
+- [Neu] Vollbildansicht dreht Querformat-Bilder automatisch, damit sie
+        den Schirm fuellen statt schmal in der Mitte zu stehen. Ueber
+        "Drehen" im Menue umschaltbar.
+- [UX]  Listen- und To-do-Notizen: Die Eintraege standen weit
+        auseinander, weil jede Zeile ein Material-Textfeld mit 56 dp
+        Mindesthoehe war. Jetzt schlanke Zeilen - deutlich mehr auf
+        einen Blick. Loeschen-Symbol und Verschiebe-Griff ebenfalls
+        kleiner.
+- [UX]  Erledigte To-dos werden unter "Erledigt (n)" zusammengeklappt.
+        Ein Tipp klappt sie auf. So sieht man nur noch das Offene.
+- [UX]  Der Stift/Haken-Umschalter in der Text-Notiz ist entfallen.
+        Gespeichert wird ohnehin laufend, und seit die Formatierung live
+        dargestellt wird, zeigt der Schreibmodus bereits Fett, Kursiv
+        und Markierung - ein zweiter Modus brachte nur einen zusaetz-
+        lichen Handgriff.
+- [UX]  Der Chip "Keine Kategorie" stand immer da und kostete eine Zeile,
+        ohne etwas zu sagen. Jetzt erscheint er erst, wenn eine Kategorie
+        gesetzt ist; zum Setzen genuegt ein kleines Ordner-Symbol.
 
 ------------------------------------------------------------------------
  v1.7.2  —  17.08.2026   (Querformat 3. Anlauf, Formatierung letzter Versuch)
