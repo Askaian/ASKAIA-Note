@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.6.2  (versionCode 34)  —  04.08.2026
+ Aktueller Stand: v1.7.0  (versionCode 35)  —  04.08.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,70 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.7.0  —  04.08.2026   (Formatierung an der Wurzel behoben, Bilder)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+ TEXTFORMATIERUNG - Ursache gefunden und behoben:
+ Es war kein einzelner Fehler, sondern ein Entwurfsproblem. Der Stern
+ war das Kursiv-Zeichen UND die Haelfte des Fett-Zeichens ** - beide
+ also nicht unterscheidbar. Die drei Anlaeufe im Juli (v1.2.2 bis
+ v1.2.4) haben deshalb nur Symptome behandelt.
+
+- [Fix] Kursiv nutzt jetzt den UNTERSTRICH: _kursiv_ statt *kursiv*.
+        Damit ist der Konflikt weg. Folgen:
+          * Kursiv auf fetten Text loeschte vorher das Fett - behoben
+          * Fett auf kursiven Text erzeugte sichtbaren Zeichenmuell
+            (***Wort***) - behoben
+          * Fett und Kursiv lassen sich jetzt KOMBINIEREN
+        Alte Notizen mit *kursiv* werden weiterhin richtig angezeigt.
+- [Fix] Die Syntaxzeichen werden beim Bearbeiten nicht mehr versteckt,
+        sondern nur gedaempft eingefaerbt. Das Ausblenden erzwang eine
+        Umrechnung zwischen echter und angezeigter Position - deshalb
+        sprang der Cursor neben Markierungen, und Auswahlen umfassten
+        heimlich Marker mit. Jetzt sind Text und Anzeige zeichengleich,
+        der Cursor sitzt immer richtig.
+- [Neu] Als Nebeneffekt funktioniert VERSCHACHTELUNG: ==gelb|**Wort**==
+        zeigt jetzt Markierung UND Fett. Vorher las man woertlich
+        "==gelb|Wort==" in fett.
+- [Fix] Ein Unterstrich in normalem Text (datei_name_test) wird NICHT
+        als Kursiv gedeutet - nur mit Wortgrenze davor und danach.
+- [Neu] Die Formatierleiste ist EINKLAPPBAR und startet zugeklappt.
+        Zugeklappt bleibt deutlich mehr Platz zum Schreiben; der schmale
+        Griff darueber klappt sie mit einem Tipp auf. Der Zustand wird
+        dauerhaft gemerkt.
+- [Fix] Der frueher noetige Notbehelf, der "innen liegende Marker
+        abstreifte", ist entfallen. Er kuerzte stillschweigend jede
+        Auswahl, die legitim auf ein Sternchen endete.
+
+ BILDER:
+
+- [Fix] Bilder wurden in der Vollbildansicht ABGESCHNITTEN. Ursache:
+        Die Bildanzeige war fest auf "fuellen und beschneiden"
+        eingestellt. Vollbild zeigt jetzt das ganze Bild, in hoeherer
+        Auflösung und deutlich groesser.
+- [Fix] Fotos im Querformat liessen sich nicht speichern. Beweisbarer
+        Anteil: Der Verkleinerer hielt seine eigene Zusage nicht ein.
+        Er halbierte nur in Zweierschritten, das Ergebnis war bis zu
+        2047 statt 1024 Pixel - also rund viermal so viele Daten. Damit
+        landeten Bilder nahe an Androids Grenze von rund 2 MB pro
+        Datenbankzeile beim LESEN: speichern ging, anzeigen nicht mehr.
+        Jetzt exakt auf 1024 Pixel verkleinert und zusaetzlich hart
+        unter 900 KB gedrueckt. Ausserdem werden die Bilder eines
+        Eintrags EINZELN geladen, damit ein grosses Bild nie die
+        ganze Liste blockiert.
+- [Fix] Fehler beim Aufbereiten eines Bildes wurden stumm verschluckt.
+        Sie landen jetzt im Verlauf (Einstellungen -> Fehlersuche), mit
+        Grund - falls doch noch ein Bild klemmt, sehen wir warum.
+
+ WEITERES:
+
+- [Fix] Das "Neue Notiz"-Blatt war unten von den Android-Systemtasten
+        ueberlagert, und Spotify war nur durch Scrollen erreichbar.
+        Jetzt mit Abstand zu den Systemtasten und kompakteren Zeilen -
+        alle sechs Notizarten passen ohne Scrollen aufs Blatt.
 
 ------------------------------------------------------------------------
  v1.6.2  —  04.08.2026   (Fotografieren im Safe moeglich)
