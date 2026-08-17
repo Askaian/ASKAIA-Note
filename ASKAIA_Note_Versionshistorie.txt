@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.7.1  (versionCode 36)  —  17.08.2026
+ Aktueller Stand: v1.7.2  (versionCode 37)  —  17.08.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,49 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.7.2  —  17.08.2026   (Querformat 3. Anlauf, Formatierung letzter Versuch)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+- [Fix] QUERFORMAT-FOTOS, dritter Anlauf. Diesmal ein Fehler in MEINEM
+        EIGENEN Fix aus v1.6.2: Die Ausnahme "Safe beim Fotografieren
+        nicht sperren" wurde bei jeder Rueckkehr in die App geloescht.
+        Beim Drehen des Geraets laeuft aber ein ZUSAETZLICHER
+        Start/Stopp-Zyklus, waehrend die Kamera noch vorne ist - die
+        Ausnahme war danach weg, der naechste Stopp schloss den Safe,
+        und mit dem Dialog verschwand das halbfertige Foto.
+        Jetzt begrenzt sich die Ausnahme selbst zeitlich (5 Minuten)
+        statt an der Rueckkehr zu haengen.
+        Zusaetzlich zwei Sicherheitsnetze:
+          * Es wird nicht mehr der Rueckmeldung der Kamera vertraut,
+            sondern der DATEI. Manche Kamera-Apps melden "abgebrochen",
+            obwohl sie geschrieben haben.
+          * Beim Wiederaufbau des Bildschirms wird nachgesehen, ob
+            inzwischen eine Aufnahme auf der Platte liegt - falls die
+            Rueckmeldung nach dem Drehen ganz ausbleibt.
+        Jeder Schritt wird im Verlauf protokolliert (Einstellungen ->
+        Fehlersuche): gestartet, Ergebnis, Groesse, uebernommen. Sollte
+        es WIEDER nicht klappen, steht dort, wie weit es gekommen ist.
+- [Fix] Formatierzeichen sind wieder IMMER unsichtbar. Damit das
+        gefahrlos ist, zwei neue Schutzmassnahmen:
+          * AUSWAHL-KORREKTUR: Eine in der Anzeige gemachte Auswahl griff
+            im Rohtext oft die unsichtbaren schliessenden Zeichen mit -
+            daher wurden "die Sterne mitmarkiert" und es entstand
+            Zeichenmuell wie ==gelb|fett**==. Jetzt gilt: Ein Markerpaar
+            liegt niemals halb in der Auswahl. Ist das Wort ganz erfasst,
+            werden die Zeichen mit eingeschlossen (ergibt korrekt
+            verschachtelte Formatierung), sonst wird auf den Inhalt
+            begrenzt. An allen Grenzfaellen vorab durchgerechnet.
+          * LOESCHSCHUTZ: Rücktaste direkt neben einem unsichtbaren
+            Zeichen haette EINES von zwei entfernt (aus **Wort** wird
+            *Wort**) - unsichtbar, also unerklaerlich. Jetzt wird in dem
+            Fall die ganze Auszeichnung aufgehoben: Rücktaste am Rand
+            eines fetten Wortes macht es normal.
+        WICHTIG: Das war der mit Toby abgesprochene LETZTE Versuch. Wenn
+        die Formatierung sich weiterhin nicht sauber anfuehlt, wird sie
+        entfernt (mehr Schreibplatz, keine Fehler mehr).
 
 ------------------------------------------------------------------------
  v1.7.1  —  17.08.2026   (Querformat-Ursache gefunden, echtes Vollbild)
