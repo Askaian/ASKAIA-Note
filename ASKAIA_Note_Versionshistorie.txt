@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.8.0  (versionCode 38)  —  17.08.2026
+ Aktueller Stand: v1.11.0  (versionCode 42)  —  31.08.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,96 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.11.0  —  31.08.2026   (Zoom im Vollbild, Blankscreen an der Wurzel)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+- [Neu] ZOOM im Vollbild: Fotos lassen sich jetzt mit den gewohnten
+        Android-Gesten vergroessern - zwei Finger zum Zoomen, ziehen zum
+        Verschieben, Doppeltipp zoomt hinein und wieder heraus. Bis
+        sechsfach. Das Verschieben ist auf den tatsaechlich ueberstehenden
+        Bereich begrenzt, das Bild kann also nicht aus dem Sichtfeld
+        geschoben werden. Bei gedrehten Querformat-Bildern sind die
+        Wischachsen entsprechend umgerechnet.
+- [Fix] BLANKSCREEN - jetzt an der WURZEL behoben.
+        Bisher war nur das Symptom entschaerft. Die eigentliche Ursache:
+        Zustand und Ablauf der Schublade lagen INNERHALB des Notiz-
+        Bildschirms. Beim Antippen eines Menuepunkts startete das
+        Schliessen eine Animation, und die Navigation entfernte im
+        selben Moment den Bildschirm samt Ablauf - das Schliessen kam
+        nie an, die Schublade blieb halb offen stehen. Sichtbar ist dann
+        nur ihr Verdunklungsschleier, und der schluckt jede Beruehrung.
+        Weil es davon abhing, ob die Animation den Abbruch gewinnt, liess
+        es sich nie zuverlaessig ausloesen.
+        Genau dieser Umbau hat denselben Fehler in ASKAIA Help behoben;
+        dort steht die Diagnose seit dem 04.08. im Code - inklusive dem
+        Hinweis, dass Note denselben Aufbau hat.
+        Jetzt liegen Zustand und Ablauf ausserhalb und ueberleben jeden
+        Bildschirmwechsel.
+        Dazu zwei Rettungsleinen, damit ein Abwuergen der App nie mehr
+        noetig ist:
+          * SELBSTHEILUNG: Steht die Schublade laenger als 1,5 Sekunden
+            zwischen zu und offen, wird sie hart zurueckgesetzt.
+          * ZURUECK-TASTE schliesst eine offene oder haengende Schublade
+            sofort und ohne Animation.
+
+------------------------------------------------------------------------
+ v1.10.0  —  27.08.2026   (Karten, Menue-Kopf, Bildschirmname)
+------------------------------------------------------------------------
+ HINWEIS: Dieser Eintrag wurde nachtraeglich aus der Commit-Beschreibung
+ rekonstruiert - beim Veroeffentlichen von v1.10.0 wurde die Historie
+ nicht nachgefuehrt. Bitte bei Gelegenheit ergaenzen.
+
+- [UX] Kacheln als Karten, Menue-Kopf (Variante 6), Bildschirmname
+       neben dem Hamburger-Symbol.
+- [UX] App-Symbol: Monochrom-Ebene auf den Familien-Standard gebracht.
+- [Build] Schutzflags in gradle.properties entfernt - Ursache der
+       Bau-Abstuerze war die alte Hardware, nicht das Projekt.
+
+------------------------------------------------------------------------
+ v1.9.1  —  20.08.2026   (Versionsnummer an die richtige Stelle)
+------------------------------------------------------------------------
+- [UX]  Die Versionsnummer stand seit v1.9.0 direkt unter dem App-Namen im
+        Kopf des Seitenmenues und wirkte dort gedraengt. Sie steht jetzt als
+        Fusszeile nach einem eigenen Trenner unter "Einstellungen" — so wie
+        in Flow und Piano.
+        Hintergrund: Help und Move haben sie im Kopf, aber ihr Kopf traegt
+        ein grosses Logo mit Schriftzug und keinen Namen als Text. Wo die
+        Version hingehoert, haengt also am Kopf-Design. Das Kopf-Design der
+        Familie wird eigens ausgewertet.
+- [Build] Sonst unveraendert gegenueber v1.9.0.
+
+------------------------------------------------------------------------
+ v1.9.0  —  20.08.2026   (Einheitliche Einstellungen — Familien-Schablone)
+------------------------------------------------------------------------
+ Note ist die Schablone für die Angleichung der ASKAIA-Familie. Was hier
+ entsteht, übernehmen danach Flow, Move und Help. Angeglichen wird nur der
+ Rahmen — Funktionen, Texte, Farben und Verhalten bleiben unverändert.
+
+- [UX]  Neue Reihenfolge der Einstellungen: Sicherheit · Darstellung ·
+        Spotify · Deine Daten · Updates · Fehlersuche · Über.
+        Der gemeinsame Teil steht ab jetzt in jeder ASKAIA-App zuunterst,
+        in derselben Folge. Was Note ausmacht, bleibt oben.
+- [UX]  "Papierkorb" und "Import & Backup" sind zu einem Abschnitt
+        "Deine Daten" zusammengefasst — Sichern, Wiederherstellen und
+        Papierkorb gehören zusammen.
+- [UX]  "Backup erstellen" heisst jetzt "Sichern", "Backup wiederherstellen"
+        heisst "Wiederherstellen". Familienweit dieselben Wörter.
+- [UX]  Zehn Handlungen sind vom flachen Text zum umrandeten Knopf geworden
+        (Sichern, Wiederherstellen, Jetzt nach Update suchen, Letzten Fehler
+        anzeigen und weitere). Ein Text sieht aus wie eine Auskunft, ein
+        Knopf wie ein Angebot. Knöpfe in Dialogen bleiben flach.
+- [Neu] Abschnitt "Über" am Ende, mit der Versionsnummer.
+- [UX]  Die Versionsnummer steht jetzt auch im Kopf des Seitenmenüs, unter
+        dem Logo — so wie in Help und Move.
+- [UX]  Seitenmenü: Statistik ist zu den Note-eigenen Einträgen gerückt,
+        Papierkorb und Einstellungen stehen gemeinsam zuunterst.
+- [Fix] Über dem Spotify-Abschnitt stand im Quelltext der Kommentar
+        "--- Updates ---". Berichtigt.
+- [Build] buildConfig war in Note als einziger der vier Kotlin-Apps nicht
+        eingeschaltet; ohne die Option gibt es kein BuildConfig. Aktiviert.
 
 ------------------------------------------------------------------------
  v1.8.0  —  17.08.2026   (Querformat im richtigen Code-Pfad, Vereinfachung)
