@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.11.0  (versionCode 42)  —  31.08.2026
+ Aktueller Stand: v1.11.1  (versionCode 43)  —  01.09.2026
  Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
@@ -13,6 +13,36 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.11.1  —  01.09.2026   (Zoom-Verschieben, Farbschema, Passwortgenerator)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+- [Fix] Das Verschieben eines gezoomten Bildes war zaeh. Ursache: Die
+        Gestenerkennung stand in der Modifier-Kette NACH graphicsLayer,
+        lag also innerhalb der vergroesserten Ebene - dadurch kamen die
+        Fingerwege bereits durch den Zoom geteilt an. Bei dreifacher
+        Vergroesserung bewegte sich das Bild nur ein Drittel so weit wie
+        der Finger. Jetzt steht die Erkennung davor: 1:1 wie gewohnt.
+- [Fix] Dialoge und Aufklappmenues (besonders in den Einstellungen)
+        waren neutral grau und passten nicht zum Farbschema. Ursache:
+        Die festen Schemen geben nur Primaer-, Sekundaer- und
+        Tertiaerfarben vor; die Flaechen (surface und die Container-
+        Stufen, aus denen Dialoge bestehen) blieben auf Materials
+        neutralem Grau. Sie bekommen jetzt einen leichten Farbstich aus
+        dem jeweiligen Schema - dezent, damit es zusammenbindet statt
+        einzufaerben. Material You war nie betroffen, dort kommen die
+        getoenten Flaechen vom Hintergrundbild.
+- [Neu] PASSWORTGENERATOR im Safe, zweistufig (Vorbild dinopass.com):
+          * "Einfach (merkbar)": zwei kurze Woerter und zwei Ziffern,
+            z.B. blaustern42 - leicht abzutippen und durchzugeben.
+          * "Stark (20 Zeichen)": Gross-/Kleinbuchstaben, Ziffern und
+            Sonderzeichen, mindestens eines je Gruppe. Verwechselbare
+            Zeichen (0/O, 1/l/I) fehlen bewusst.
+        Beide nutzen den kryptografisch sicheren Zufallsgenerator, nicht
+        den gewoehnlichen. Das erzeugte Passwort wird gleich eingetragen
+        und sichtbar gemacht.
 
 ------------------------------------------------------------------------
  v1.11.0  —  31.08.2026   (Zoom im Vollbild, Blankscreen an der Wurzel)
