@@ -5,14 +5,49 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.11.1  (versionCode 43)  —  01.09.2026
- Datenbank-Schema: Version 4 (Safe-Datenbank: Version 3)
+ Aktueller Stand: v1.12.0  (versionCode 44)  —  01.09.2026
+ Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
  Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.12.0  —  01.09.2026   (Eigene Reihenfolge, Abschnittskarten, Generator)
+------------------------------------------------------------------------
+ SCHEMA-AENDERUNG: Haupt-Datenbank 4 -> 5 (Migration 4_5 vorhanden).
+ Die Tabelle "notes" erhaelt die Spalte manualPosition (Standard 0).
+ Keine Aenderung an der Safe-Datenbank (bleibt Version 3).
+
+- [Neu] EIGENE REIHENFOLGE der Notizen (Sortierung "Manuell"). Im
+        Sortier-Menue gibt es neu "Reihenfolge aendern ...". Das oeffnet
+        einen eigenen Bildschirm mit einer EINSPALTIGEN Liste und einem
+        Ziehgriff je Zeile: lange druecken, ziehen, loslassen. Speichern
+        uebernimmt die Reihenfolge und stellt die Sortierung auf
+        "Manuell".
+        Bewusst als eigener Bildschirm: In der Uebersicht stehen
+        unterschiedlich hohe Kacheln in zwei Spalten - Ziehen waere dort
+        wacklig. Die gewohnte Kachelansicht mit zwei Spalten bleibt
+        deshalb voellig unangetastet, man kommt nur zum Umsortieren
+        hierher und danach wieder zurueck.
+        Angeheftete Notizen stehen weiterhin immer zuoberst; innerhalb
+        ihrer Gruppe gilt die eigene Reihenfolge. Umsortieren aendert das
+        Aenderungsdatum der Notiz NICHT.
+- [UX] Die grossen Karten je Einstellungs-Abschnitt (Sicherheit,
+        Darstellung, Daten ...) waren neutral grau. Der Farbstich aus
+        v1.11.1 lag auf der Flaeche dahinter, die Karte selbst blieb auf
+        Materials Standardfarbe. Sie nimmt jetzt selbst den Ton des
+        Farbschemas auf - kraeftiger als der Hintergrund, damit sie sich
+        weiterhin abhebt.
+- [UX] "Erzeugen" im Safe brach manchmal auf zwei Zeilen um: drei
+        Textknoepfe nebeneinander passten nicht in die Breite. Der
+        Generator sitzt jetzt als Symbol direkt im Passwortfeld
+        (Kreispfeil rechts), mit den beiden Stufen als Aufklappmenue.
+- [UX] Einfache Passwoerter nutzen jetzt Gross- UND Kleinbuchstaben:
+        das zweite Wort beginnt gross, z.B. blauStern42. Deutlich
+        sicherer und weiterhin leicht zu merken.
 
 ------------------------------------------------------------------------
  v1.11.1  —  01.09.2026   (Zoom-Verschieben, Farbschema, Passwortgenerator)
