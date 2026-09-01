@@ -5,8 +5,9 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.12.0  (versionCode 44)  —  01.09.2026
+ Aktueller Stand: v1.12.1  (versionCode 45)  —  01.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
+ ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
 
  Legende:  [Neu] Funktion   [UX] Bedienung/Design   [Fix] Fehlerbehebung
@@ -15,7 +16,41 @@
 
 
 ------------------------------------------------------------------------
- v1.12.0  —  01.09.2026   (Eigene Reihenfolge, Abschnittskarten, Generator)
+ v1.12.1  —  01.09.2026   (NOTFALL-KORREKTUR zu v1.12.0)
+------------------------------------------------------------------------
+ Schema bleibt 5. Diese Fassung repariert v1.12.0.
+
+- [Fix] v1.12.0 STARTETE NICHT: Die App zeigte kurz eine leere Notizliste
+        und schloss sich dann. Ursache: v1.12.0 brachte die Migration
+        4 -> 5 mit dem Befehl
+          ALTER TABLE notes ADD COLUMN manualPosition ...
+        Die Spalte manualPosition steckt aber seit dem allerersten Commit
+        in NoteEntity - sie lag nur brach, bis die manuelle Sortierung sie
+        benutzte. Sie existiert also in JEDER bestehenden Datenbank.
+        SQLite antwortete "duplicate column name", Room brach daraufhin
+        jeden Datenbankzugriff ab, und die App stuerzte ab.
+        Nachgewiesen, nicht vermutet: die ausgelieferte APK v1.7.1 legt
+        die Tabelle notes bereits MIT manualPosition an, und der Absturz
+        wurde am Emulator auf einer echten v1.11.1-Datenbank
+        nachgestellt und mit v1.12.1 wieder behoben.
+- [Fix] Die Migration prueft jetzt erst per PRAGMA table_info nach und
+        legt die Spalte nur an, wenn sie fehlt. Sie laeuft damit sowohl
+        auf Geraeten, die noch auf Schema 4 stehen, als auch auf solchen,
+        die schon auf 5 sind.
+
+ KEIN DATENVERLUST: Es gibt bewusst kein fallbackToDestructiveMigration,
+ und Room fuehrt Migrationen in einer Transaktion aus. Die fehlgeschlagene
+ Migration wurde vollstaendig zurueckgerollt - am Emulator geprueft: nach
+ dem Absturz stand die Datenbank unveraendert auf Version 4, alle Notizen
+ waren vorhanden, und v1.12.1 zeigte sie wieder an.
+
+ LEHRE (steht auch im Quellcode bei MIGRATION_4_5): Vor jeder neuen
+ Migration die identityHash-Werte der beiden Schemadateien vergleichen.
+ 4.json und 5.json haben denselben Hash - gleiches Schema heisst, es gibt
+ nichts zu migrieren. Das war vor dem Bauen sichtbar.
+
+------------------------------------------------------------------------
+ v1.12.0  —  01.09.2026   (FEHLERHAFT - nicht verwenden)
 ------------------------------------------------------------------------
  SCHEMA-AENDERUNG: Haupt-Datenbank 4 -> 5 (Migration 4_5 vorhanden).
  Die Tabelle "notes" erhaelt die Spalte manualPosition (Standard 0).
