@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.12.1  (versionCode 45)  —  01.09.2026
+ Aktueller Stand: v1.12.2  (versionCode 46)  —  02.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +14,34 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.12.2  —  02.09.2026   (Kartenfarbe dezent, Umsortieren 1:1)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung.
+
+- [UX] Die Karten in den Einstellungen waren zu grell. Der Farbanteil
+        sinkt von 50 % auf 14 % - ein angedeuteter Ton statt einer
+        leuchtenden Flaeche. Damit die Karte trotz der zurueckhaltenden
+        Fuellung noch als Karte lesbar bleibt, zieht eine haarfeine Linie
+        in der Akzentfarbe (16 %) den Rand nach.
+- [Fix] UMSORTIEREN ging pro Zug nur EINE Position weit, egal wie weit
+        man zog. Am Emulator gemessen statt geraten: Die Fingerwege kamen
+        korrekt an (24, 50, 50 Punkte), aber nach dem ersten Tausch kamen
+        gar keine mehr. Ursache: Die Gestenerkennung sass an der einzelnen
+        Zeile mit `pointerInput(noteId)`. Beim Tausch wechselt die Zeile
+        ihren Platz in der Liste, damit aendert sich der Schluessel an
+        dieser Stelle - Compose startet die Erkennung neu und bricht die
+        laufende Geste ab.
+        Sie sitzt jetzt am BEHAELTER der Liste, der beim Umsortieren
+        derselbe bleibt. Verifiziert: ein Zug ueber zwei Zeilenhoehen
+        verschiebt jetzt auch um zwei Positionen.
+- [UX] Gezogen wird dadurch die ganze Zeile, nicht mehr nur der Griff.
+        Der Griff bleibt als Sinnbild stehen, die gezogene Zeile wird
+        eingefaerbt. Hinweistext entsprechend angepasst.
+- [Fix] Der Zeilenabstand wird jetzt inklusive Trennlinie gemessen
+        (151 statt 148 Punkte). Bei nur der Zeile haette sich der Fehler
+        ueber siebzig Notizen auf mehr als eine Zeilenhoehe summiert.
 
 ------------------------------------------------------------------------
  v1.12.1  —  01.09.2026   (NOTFALL-KORREKTUR zu v1.12.0)
