@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.12.2  (versionCode 46)  —  02.09.2026
+ Aktueller Stand: v1.13.0  (versionCode 47)  —  02.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +14,46 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.13.0  —  02.09.2026   (Diktat, Etappe 1: Sprachmodell verwalten)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung. Keine neue Berechtigung. APK unveraendert 10,7 MB.
+
+ ERSTE ETAPPE der Diktierfunktion. Hier wird noch NICHT diktiert - nur das
+ Sprachmodell verwaltet. Die Erkennung folgt in Etappe 2.
+
+- [Neu] Neuer Einstellungs-Abschnitt "Diktat" mit Schalter
+        "Diktierfunktion". Standard: AUS. Solange er aus ist, laeuft von
+        der ganzen Funktion nichts - das ist bewusst so gebaut, damit ein
+        Fehler in diesem Teil niemanden treffen kann, der ihn nicht
+        eingeschaltet hat.
+- [Neu] "Sprachmodell laden": einmaliger Download von 130 MB aus dem
+        eigenen GitHub-Repo (Vorab-Veroeffentlichung
+        "modell-de-fastconformer-1", bewusst NICHT als latest markiert,
+        damit sie die Update-Suche der App nicht kapert).
+        Mit Fortschrittsanzeige, Abbruch, Speicherplatz-Pruefung.
+        Jede Datei wird zuerst in ein Zwischenverzeichnis geladen, gegen
+        eine fest eingebaute SHA-256-Pruefsumme geprueft und erst dann an
+        ihren Platz verschoben - ein Abbruch hinterlaesst nie eine halbe
+        Datei, die spaeter als "vorhanden" gilt.
+- [Neu] "Sprachmodell entfernen" gibt die 130 MB jederzeit wieder frei.
+        Die Funktion ist damit vollstaendig rueckgaengig zu machen.
+- [Technik] Das Modell liegt in files/asr-model/. Die Sicherung packt
+        gezielt nur db, datastore und attachments, Androids eigene
+        Sicherung ist per allowBackup="false" ohnehin aus - das Modell
+        blaeht also weder das ZIP-Backup noch sonst etwas auf.
+        WER HIER JE EINEN RUNDUMSCHLAG UEBER filesDir EINBAUT, MACHT DAS
+        KAPUTT.
+- [Technik] Modell: nvidia/stt_de_fastconformer_hybrid_large_pc,
+        CC-BY-4.0, ONNX-Export von k2-fsa/sherpa-onnx. Die von CC-BY
+        verlangte Namensnennung steht im Diktat-Abschnitt.
+
+ AM EMULATOR NACHGEWIESEN (vor der Veroeffentlichung, nicht danach):
+ Update von 1.12.1 auf 1.13.0 ueber eine bestehende Datenbank - Schema
+ bleibt 5, alle drei Testnotizen vorhanden, kein Absturz. Download,
+ Pruefsummen auf dem Geraet, Entfernen und Wiederanzeige geprueft. Ueber
+ den gesamten Ablauf null FATAL EXCEPTION.
 
 ------------------------------------------------------------------------
  v1.12.2  —  02.09.2026   (Kartenfarbe dezent, Umsortieren 1:1)
