@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.13.0  (versionCode 47)  —  02.09.2026
+ Aktueller Stand: v1.14.0  (versionCode 48)  —  02.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +14,72 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.14.0  —  02.09.2026   (Diktat, Etappe 2: es wird diktiert)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung. Keine neue Berechtigung (RECORD_AUDIO gibt es seit
+ den Audio-Notizen). APK 10,7 -> 18,7 MB.
+
+- [Neu] DIKTIEREN in Textnotizen. Ueber der Formatierleiste steht ein
+        Knopf "Diktieren" - aber NUR, wenn das Sprachmodell wirklich
+        geladen ist. Wer die Funktion nicht eingeschaltet hat, sieht
+        nichts davon, und die Erkennungs-Bibliothek wird gar nicht erst
+        in den Prozess geladen.
+        Der Text erscheint SATZWEISE: Eine Sprachpausen-Erkennung
+        (Silero-VAD) schneidet an den Pausen, jeder Abschnitt geht
+        einzeln durch das Modell. Wort fuer Wort geht nicht, das deutsche
+        Modell ist nicht streaming-faehig.
+        Eingefuegt wird an der Schreibmarke, ueber denselben Weg wie
+        getippter Text - Formatierschutz und Auto-Speichern greifen
+        also unveraendert.
+- [Fix] ⚠️ EIN LANGE SCHLUMMERNDER ABSTURZ, den es auch in v1.13.0 und
+        frueher schon gab: Beim Oeffnen einer Notiz konnte die App mit
+        einer NullPointerException abstuerzen. Ursache: Der init-Block
+        des Editor-ViewModels setzt "urlText" und
+        "spotifyNoticeVisible", beide waren aber ERST WEITER UNTEN
+        deklariert. Laeuft die Coroutine im init ausnahmsweise ohne
+        Unterbrechung durch (viewModelScope liegt auf
+        Dispatchers.Main.immediate), trifft sie auf ein Feld, das es noch
+        gar nicht gibt. Das erklaert, warum es zufaellig wirkte.
+        Beide Felder stehen jetzt VOR dem init-Block, mit Warnhinweis im
+        Code. Am Emulator ausgeloest und danach nicht mehr reproduzierbar.
+- [Technik] Die AAR von sherpa-onnx (Apache-2.0) liegt im Projekt unter
+        app/libs, abgespeckt von 49 auf 9,9 MB: alle Architekturen ausser
+        arm64-v8a entfernt, dazu die beiden C/C++-Schnittstellen, die der
+        Kotlin-Weg nicht braucht (libsherpa-onnx-jni.so verweist nur auf
+        libonnxruntime.so).
+        ⚠️ DREI FALLEN, alle erst im echten Release-Build sichtbar:
+        1. implementation(files("...aar")) uebersetzt zwar, packt aber
+           die .so-Dateien NICHT ein. Es braucht flatDir und
+           implementation(":name@aar").
+        2. Die AAR mit .NET-Bordmitteln umzupacken macht sie unbrauchbar
+           (AGP zieht dann die JNI-Dateien nicht heraus). Mit dem
+           jar-Werkzeug des JDK neu packen.
+        3. Die AAR bringt eine LEERE proguard.txt mit. Die native Schicht
+           sucht ihre Felder ueber die NAMEN - ohne eigene Keep-Regel
+           wirft R8 sie weg: NoSuchFieldError auf decodingMethod.
+- [Technik] Native Bibliotheken werden komprimiert gepackt
+        (useLegacyPackaging). Gemessen: 18,7 MB statt 37,8 MB APK. Der
+        Preis sind rund 26 MB, die beim Installieren einmalig entpackt
+        auf dem Geraet liegen - bei einer App, die ihre Updates selbst
+        herunterlaedt, ist das der bessere Handel.
+- [Technik] Das Silero-VAD-Modell (2,3 MB) liegt fest in der APK.
+
+ AM EMULATOR NACHGEWIESEN (vor der Veroeffentlichung):
+ - Update ueber bestehende Datenbank: Schema 5, alle Notizen da.
+ - Die offizielle deutsche Testaufnahme des Modells durch die fertige App
+   geschickt. Erkannt: "Alles hat ein Ende, nur die Wurst hat zwei." -
+   fehlerfrei, mit Grossschreibung und Satzzeichen.
+ - Der Text landete korrekt in der Notiz. Dabei fiel auf, dass beim
+   Einfuegen mitten in bestehenden Text das Leerzeichen dahinter fehlte
+   ("...zwei.Inhalt") - behoben.
+ - Starten, Stoppen, Speicher: 343 MB waehrend des Diktats, 198 MB
+   danach. Das Modell wird also sofort wieder freigegeben.
+ - Ueber den gesamten Ablauf null FATAL EXCEPTION.
+
+ NOCH NICHT GEPRUEFT (geht am Emulator nicht): echtes Sprechen ins
+ Mikrofon, Erkennungsqualitaet im Alltag, Geschwindigkeit auf dem S24.
 
 ------------------------------------------------------------------------
  v1.13.0  —  02.09.2026   (Diktat, Etappe 1: Sprachmodell verwalten)
