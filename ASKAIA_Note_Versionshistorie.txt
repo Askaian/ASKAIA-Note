@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.14.0  (versionCode 48)  —  02.09.2026
+ Aktueller Stand: v1.14.1  (versionCode 49)  —  02.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +14,36 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.14.1  —  02.09.2026   (Diktat: erstes Wort nach der Pause)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung. Nur die Diktierfunktion betroffen.
+
+- [Fix] NACH EINER PAUSE FEHLTE OFT DAS ERSTE WORT. Es sah aus, als
+        erwache das Modell zu spaet - die Ursache lag aber ganz anders:
+        Die Erkennung eines Abschnitts lief MITTEN IN DER SCHLEIFE, die
+        das Mikrofon ausliest. Waehrend erkannt wurde, las niemand das
+        Mikrofon, und der Aufnahmepuffer war nur 0,1 Sekunden gross.
+        Alles, was in dieser Zeit gesprochen wurde, ging verloren - also
+        genau der Anfang des naechsten Satzes.
+        ⚠️ Die Pausenerkennung war NICHT die Ursache. sherpa-onnx nimmt
+        beim Sprechbeginn ohnehin 314 ms Vorlauf mit (im Quellcode
+        geprueft: 2 x windowSize + minSpeechDuration). An den Schwellen
+        zu drehen haette das Problem nie behoben.
+        Jetzt laufen Auslesen und Erkennen getrennt: Fertige Abschnitte
+        gehen ueber eine Warteschlange an eine eigene Coroutine, die
+        Leseschleife haelt nie an. Der Aufnahmepuffer ist ausserdem von
+        0,1 auf 2 Sekunden vergroessert.
+- [Fix] Der zuletzt gesprochene Satz ging beim Beenden verloren, wenn
+        ihm noch keine Pause folgte. "Diktat beenden" haelt jetzt
+        GEORDNET an: die Leseschleife stoppt, der angefangene Abschnitt
+        wird noch erkannt und eingefuegt, erst dann wird freigegeben.
+        Vorher brach ein hartes cancel() alles ab.
+
+ AM EMULATOR GEPRUEFT: Starten, geordnetes Beenden, zweiter Durchlauf,
+ Speicher 334 -> 194 MB nach dem Stoppen, null FATAL EXCEPTION.
+ Das Verschlucken selbst kann nur Toby am Geraet beurteilen.
 
 ------------------------------------------------------------------------
  v1.14.0  —  02.09.2026   (Diktat, Etappe 2: es wird diktiert)
