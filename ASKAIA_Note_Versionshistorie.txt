@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.14.2  (versionCode 50)  —  02.09.2026
+ Aktueller Stand: v1.15.0  (versionCode 51)  —  02.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +14,45 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.15.0  —  02.09.2026   (Diktat: eigene Schreibweisen)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung, keine neue Berechtigung, APK unveraendert.
+
+- [Neu] EIGENE SCHREIBWEISEN fuer diktierten Text. Das Sprachmodell kennt
+        keine Eigennamen ("Ascaya Not", "Airbaess", "Villa Bernade").
+        In den Einstellungen unter Diktat steht jetzt ein Feld mit einer
+        Regel je Zeile, Form "gesprochen = geschrieben". Ab Werk sind vier
+        Regeln fuer die ASKAIA-Namen eingetragen; Toby kann sie frei
+        aendern und ergaenzen, ohne auf eine neue Version zu warten.
+        Reine Textersetzung nach der Erkennung: keine messbare Rechenzeit,
+        kein zusaetzliches Byte. Die Liste wird einmal je Diktat gelesen.
+        Bewusst NICHT die Lautersetzung von sherpa-onnx: die verlangt zwei
+        weitere Dateien und arbeitet auf Lautebene - fuer eine Handvoll
+        Eigennamen mehr Ballast als Nutzen.
+
+ DREI EIGENSCHAFTEN, mit einem eigenen Java-Regex-Lauf nachgemessen statt
+ geglaubt (zehn Faelle, alle bestanden):
+ 1. Gross- und Kleinschreibung egal, auch bei Umlauten.
+ 2. Nur ganze Woerter - "Not = Note" macht aus "Notizen" nichts.
+    Dafuer braucht es das Flag (?U), sonst waere mitten in "Airbaesse"
+    eine Wortgrenze.
+ 3. Laengere Regeln zuerst, sonst zerlegt eine kurze Regel eine lange.
+
+ ⚠️ FUER DEN NAECHSTEN, DER DAS FELD ANFASST: Der lokale Stand des
+ Textfelds darf weder mit remember(wert) noch mit remember { } gehalten
+ werden - das erste setzt beim Tippen zurueck, das zweite friert den
+ Startwert ein und zeigte Tobys gespeicherte Liste nie. Das ViewModel
+ liefert deshalb null, solange nichts geladen ist.
+
+ AM EMULATOR GEPRUEFT: Feld erscheint mit den vier Standardregeln, ueber-
+ lebt einen Neustart der App, Diktat startet mit geladener Liste, null
+ FATAL EXCEPTION.
+ ⚠️ NICHT PRUEFBAR AM EMULATOR: das Tippen selbst. Dieser Emulator liefert
+ ueberhaupt keine Tastatureingaben an Compose-Felder - gegengeprueft am
+ Notiz-Editor, der bei Toby nachweislich funktioniert. Ob sich das Feld
+ gut bedienen laesst, kann nur Toby sagen.
 
 ------------------------------------------------------------------------
  v1.14.2  —  02.09.2026   (Diktat: Feinschliff nach Tobys Pruefdurchlauf)
