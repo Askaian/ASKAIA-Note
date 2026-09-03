@@ -5,7 +5,8 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.15.0  (versionCode 51)  —  02.09.2026
+ Aktueller Stand: v1.15.1  (versionCode 52)  —  02.09.2026
+ ⚠️ v1.14.1, v1.14.2 und v1.15.0 trugen intern faelschlich 1.14.0 (siehe unten).
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +15,59 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.15.1  —  02.09.2026   (Aufraeumen: Kopf, Menue, Einstellungen)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung. Alle Punkte aus Tobys Durchgang vom 02.09.2026.
+
+- [Fix] ⚠️ DIE VERSIONSNUMMER STIMMTE SEIT v1.14.1 NICHT. In der App stand
+        weiterhin 1.14.0, und zwar zu Recht: In build.gradle.kts stand es
+        auch. Ursache: Ich habe die Nummern mit zeilennummernbasierten
+        Befehlen gesetzt (sed '27s/…'). Als fuer das Diktat ein Block
+        weiter oben dazukam, rutschten die Versionszeilen auf 32/33 - und
+        die Befehle liefen ins Leere, ohne zu meckern.
+        Betroffen: v1.14.1, v1.14.2, v1.15.0 (alle intern 1.14.0,
+        versionCode 48). Die Funktionen waren jeweils enthalten, nur die
+        Beschriftung war falsch. Nebenwirkung: Die Update-Suche verglich
+        gegen 1.14.0 und haette dauerhaft ein Update angeboten.
+        ⚠️ LEHRE: In Build-Dateien nie mit Zeilennummern arbeiten, und
+        nach dem Bauen pruefen, was die APK tatsaechlich meldet
+        (adb shell dumpsys package … | grep versionName).
+- [Weg] CARNET-IMPORT vollstaendig entfernt (Importer, Auswahldialog,
+        ViewModel-Funktionen, Texte). Er hat seinen Zweck erfuellt; Toby
+        hat seine Altdaten uebernommen. Bei Bedarf steht er in der
+        Versionsgeschichte des Repos.
+- [Weg] STATISTIK vollstaendig entfernt (Menueeintrag, Dialog, Schalter,
+        Datenmodell, Datenbankabfrage). Sie zeigte vier Zahlen, die man
+        ohnehin sieht, wenn man die jeweilige Ansicht oeffnet.
+- [UX] Der Notizkopf ist kompakter und klarer:
+        * Ohne Kategorie stand dort nur ein Ordner-Symbol ohne Text. Jetzt
+          ein beschrifteter Chip "Kategorie" - kaum breiter, verstaendlich.
+        * DIKTAT sitzt jetzt in DERSELBEN Zeile wie Foto, Galerie und
+          Audio. Beschriftungen kurz gehalten, damit vier Knoepfe ohne
+          Umbruch nebeneinander passen; am Emulator nachgemessen: alle vier
+          auf einer Zeile, Ende bei 955 von 1080 Punkten.
+          Bewusst NICHT das Mikrofon-Sinnbild - das traegt schon "Audio".
+        * Waehrend des Diktats wird derselbe Knopf zu "Stopp" und faerbt
+          sich ein; der Zustand steht in einer schmalen Zeile darunter.
+          Die alte, eigene Diktier-Leiste ueber der Formatierleiste ist weg.
+- [UX] "Eigene Schreibweisen" belegt keinen Dauerplatz mehr, sondern
+        oeffnet sich als Dialog ueber einen Knopf mit Regelzahl.
+        Im Dialog wird erst mit "Uebernehmen" gespeichert - ein Abbruch
+        bricht wirklich ab.
+- [Neu] FORMATIERLEISTE ueber die Einstellungen ein- und ausschaltbar,
+        Standard AUS. Der bisherige Einklapp-Knopf im Editor bleibt
+        daneben bestehen (Tobys ausdruecklicher Wunsch: beide Schalter).
+- [UX] Tags im Seitenmenue jetzt einklappbar, wie die Kategorien.
+- [UX] Der Notiztitel in der geoeffneten Notiz ist groesser und
+        halbfett (headlineSmall statt titleLarge) - er ging vorher unter.
+
+ AM EMULATOR GEPRUEFT: Version zeigt 1.15.1, Statistik aus dem Menue
+ verschwunden, Carnet aus den Einstellungen verschwunden, die vier
+ Knoepfe auf einer Zeile ohne Umbruch, Diktat startet und stoppt vom
+ neuen Platz aus, Formatierleiste ab Werk unsichtbar, Schreibweisen als
+ Knopf mit "(4)". Null FATAL EXCEPTION.
 
 ------------------------------------------------------------------------
  v1.15.0  —  02.09.2026   (Diktat: eigene Schreibweisen)
