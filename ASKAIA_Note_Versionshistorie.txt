@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.15.1  (versionCode 52)  —  02.09.2026
+ Aktueller Stand: v1.16.0  (versionCode 53)  —  02.09.2026
  ⚠️ v1.14.1, v1.14.2 und v1.15.0 trugen intern faelschlich 1.14.0 (siehe unten).
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
@@ -15,6 +15,48 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.16.0  —  02.09.2026   (Notizkopf: mehr Platz fuer die Notiz)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung. Ziel: sichtbare Flaeche fuer den eigentlichen Text.
+
+- [UX] KATEGORIE, TAGS UND FARBE sind ins ⋮-MENUE der Notiz gewandert.
+        Die Chip-Zeile stand vorher IMMER da und kostete eine ganze Zeile,
+        auch bei Notizen ohne Kategorie und ohne Tags.
+        Was bleibt: eine sehr schmale, reine Textzeile unter dem Titel -
+        aber nur, wenn wirklich etwas gesetzt ist ("Arbeit · #wichtig",
+        gemessen 16 Punkte hoch statt der frueheren Chip-Zeile). Bei
+        Notizen ohne beides verschwindet sie ganz.
+        Der Tag-Dialog kann jetzt beides: hinzufuegen UND entfernen.
+        Kategorie und Farbe sind eigene Dialoge statt Aufklappmenues an
+        Chips - ohne Chip gaebe es keinen Anker mehr.
+- [Fix] ⚠️ FOTO, GALERIE, AUDIO UND DIKTAT BRACHEN AUF TOBYS S24 UM
+        ("Diktat" landete auf einer zweiten Zeile), obwohl sie am
+        Emulator auf eine Zeile passten. Ursache: Der Emulator hat eine
+        ANDERE PIXELDICHTE. Dort stehen rund 410 Punkte Breite zur
+        Verfuegung, auf dem S24 deutlich weniger - meine Messung von
+        v1.15.1 (955 von 1080 Pixeln) war also knapp und galt nur fuer
+        den Emulator.
+        ⚠️ LEHRE: Eine Breitenmessung am Emulator buergt NICHT fuer das
+        Geraet. Layouts so bauen, dass sie bei jeder Anzeigedichte passen.
+        Jetzt vier reine Symbolknoepfe, gleichmaessig ueber die volle
+        Breite verteilt: zusammen rund 190 statt 337 Punkte. Das passt
+        ueberall mit Luft und wirkt gesetzt statt zusammengeschoben.
+        Symbole: Kamera, Bild, Mikrofon, Sprechkopf; Beschriftung beim
+        langen Druecken. Waehrend des Diktats wird derselbe Knopf zum
+        Stopp-Symbol und faerbt sich ein.
+        Dass hier Symbole ohne Text genuegen, Kategorie aber Text
+        brauchte, ist kein Widerspruch: Kamera, Bild und Mikrofon
+        versteht jeder; ein Ordner-mit-Plus sagt niemandem "Kategorie".
+
+ AM EMULATOR GEPRUEFT: Vier Symbolknoepfe auf einer Zeile, gleichmaessig
+ verteilt (166 bis 915 von 1080). Textzeile "Arbeit · #wichtig" 16 Punkte
+ hoch. Kategorie-, Tag- und Farbdialog aus dem ⋮-Menue geoeffnet und
+ bedient. Null FATAL EXCEPTION.
+ ⚠️ Die Breitenzahlen gelten fuer den Emulator - auf dem S24 ist es enger.
+ Deshalb sind die Knoepfe diesmal so gebaut, dass die Breite keine Rolle
+ mehr spielt.
 
 ------------------------------------------------------------------------
  v1.15.1  —  02.09.2026   (Aufraeumen: Kopf, Menue, Einstellungen)
