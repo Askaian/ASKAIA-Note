@@ -5,7 +5,7 @@
  Projekt:  K:\ASKAIA_Note      Package: ch.askaia.note
  Zielgerät: Samsung S24 (arm64), Android 16
 
- Aktueller Stand: v1.14.1  (versionCode 49)  —  02.09.2026
+ Aktueller Stand: v1.14.2  (versionCode 50)  —  02.09.2026
  Datenbank-Schema: Version 5 (Safe-Datenbank: Version 3)
  ⚠️ v1.12.0 ist FEHLERHAFT und darf nicht verwendet werden (siehe unten).
  Dokument erstellt: 11.07.2026, laufend nachgeführt
@@ -14,6 +14,40 @@
            [Build] Build/Technik   (Reihenfolge: neueste Version zuerst)
 ========================================================================
 
+
+------------------------------------------------------------------------
+ v1.14.2  —  02.09.2026   (Diktat: Feinschliff nach Tobys Pruefdurchlauf)
+------------------------------------------------------------------------
+ Keine Schema-Aenderung. Alle vier Punkte stammen aus einem strukturierten
+ Pruefdurchlauf am Geraet, nicht aus Vermutungen.
+
+- [Fix] SAETZE WURDEN BEI DENKPAUSEN AUSEINANDERGERISSEN ("Der Termin am
+        Dienstag ist. eher unguenstig"). minSilenceDuration von 0,5 auf
+        0,8 s. Der Text erscheint dadurch minim spaeter, bleibt aber
+        zusammen.
+- [Fix] BEI LEISER STIMME FEHLTE WEITERHIN DAS ERSTE WORT. Andere Ursache
+        als in v1.14.1: Leise gesprochene Anfaenge erkennt der VAD spaeter,
+        und der mitgenommene Vorlauf von 314 ms reichte nicht.
+        ⚠️ Im Quellcode geprueft: minSpeechDuration verwirft KEINE kurzen
+        Abschnitte, sondern bestimmt genau diesen Vorlauf
+        (2 x windowSize + minSpeechDuration). Von 0,25 auf 0,6 s erhoeht
+        = 664 ms Vorlauf. Der Wert muss unter minSilenceDuration bleiben,
+        sonst greift der Vorlauf in den Schwanz des vorigen Abschnitts.
+- [UX] Zwangsschnitt bei Dauerreden von 20 auf 30 Sekunden. Die Grenze
+        gibt es, weil der VAD intern nur 60 s puffert und weil ohne
+        Schnitt bis zur naechsten Pause ueberhaupt kein Text erscheint.
+        Naeher als etwa 45 s sollte man nicht an die 60 s herangehen.
+- [Fix] Der letzte Satz kam nur, wenn man nach dem Sprechen rund eine
+        Sekunde wartete. Beim Druck auf "Beenden" steckt das zuletzt
+        Gesprochene noch im Aufnahmepuffer des Mikrofons. Es wird jetzt
+        700 ms lang nachgelesen, bevor abgeschlossen wird.
+
+ UNVERAENDERT UND NICHT AENDERBAR (Modellsache, keine Einstellung):
+ Zahlen und Datumsangaben werden ausgeschrieben; es gibt nur Punkt,
+ Komma und Fragezeichen, und das Fragezeichen haengt an der Betonung.
+
+ AM EMULATOR GEPRUEFT: Starten, geordnetes Beenden mit dem neuen
+ Nachlesen, Speicher 192 MB nach dem Stoppen, null FATAL EXCEPTION.
 
 ------------------------------------------------------------------------
  v1.14.1  —  02.09.2026   (Diktat: erstes Wort nach der Pause)
