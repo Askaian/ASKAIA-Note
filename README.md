@@ -1,30 +1,33 @@
 # ASKAIA Note
 
-Private, native Android-Notiz-App. Vollständig **offline**, ohne Konto, ohne Tracking, ohne Werbung.
+Notizen, die auf dem Handy bleiben. Gratis für Android 12 oder neuer, ohne Konto und ohne Werbung.
 
----
+**Beschreibung und Anleitung: https://askaia.ch/note**
 
-## 📥 Download & Installation
+## Herunterladen
 
-**Immer die neueste Version (ein Link für immer):**
+Die neuste Version: https://github.com/Askaian/ASKAIA-Note/releases/latest/download/ASKAIA_Note.apk
 
-👉 **https://github.com/Askaian/ASKAIA-Note/releases/latest/download/ASKAIA_Note.apk**
+Dieselbe Datei gibt es auf https://askaia.ch/note, dort auch mit Prüfsumme. Lade die App nur von diesen beiden Orten.
 
-### So installierst du
-1. Den Link oben auf dem Android-Handy antippen und die Datei **`ASKAIA_Note.apk`** herunterladen.
-2. Beim Öffnen fragt Android einmalig, ob Apps aus dieser Quelle (z. B. deinem Browser) installiert werden dürfen → **erlauben**.
-3. Auf **Installieren** tippen — fertig.
+1. Öffne den Link auf dem Handy und lade `ASKAIA_Note.apk` herunter.
+2. Android fragt beim ersten Mal, ob dein Browser Apps installieren darf. Erlaube es und geh zurück.
+3. Tippe auf «Installieren».
 
-> Die App ist bewusst nicht im Play Store. Die Installation aus einer APK ist normal, solange die Datei aus diesem Repo stammt.
+Lässt sich die App auf einem Samsung nicht installieren, hilft diese Anleitung: https://askaia.ch/installieren
 
-## 🔁 Updates
-Es gibt **kein** automatisches Update. Für die neueste Version einfach den Link oben erneut öffnen und die aktuelle APK **über die bestehende App** installieren — deine Notizen bleiben dabei erhalten (gleiche Signatur).
+## Wann die App online geht
 
-## 📝 Was ist neu?
-Die vollständige Versionshistorie mit allen Neuerungen und Fehlerbehebungen steht in
-**[ASKAIA_Note_Versionshistorie.txt](ASKAIA_Note_Versionshistorie.txt)**.
+Deine Notizen bleiben auf dem Handy. Online geht die App nur für Updates, Link-Vorschauen und das einmalige Laden des Sprachmodells.
 
-## 🔒 Datenschutz & Sicherheit
-- Läuft vollständig offline; keine Anmeldung, kein Tracking.
-- Entsperrung per Muster; separat verschlüsselter Passwortsafe (eigene PIN).
-- Hier werden **ausschließlich die fertigen App-Dateien (APK)** bereitgestellt — der Quellcode ist nicht öffentlich.
+Nach Updates sucht sie höchstens einmal am Tag bei GitHub und meldet dir eine neue Version. Du kannst die Suche ausschalten. Installiere die neue Version über die alte, deine Notizen bleiben dabei erhalten.
+
+## Schutz
+
+Die App ist mit einem Muster gesperrt. Der Passwortsafe hat eine eigene PIN und ist verschlüsselt.
+
+## Neuerungen
+
+Alle Versionen stehen in [ASKAIA_Note_Versionshistorie.txt](ASKAIA_Note_Versionshistorie.txt).
+
+Hier liegen nur die fertigen App-Dateien. Der Quellcode ist nicht öffentlich.
